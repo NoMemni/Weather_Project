@@ -18,6 +18,9 @@ class MainWindow(widgets.QMainWindow):
         
         self.settings = core.QSettings("MyApp", "settings")
         text: str = self.settings.value("window_size")
+        if not text or "x" not in text:
+            text = "800x600"
+
         width, height = text.split("x")
         window_width = int(width)
         window_height = int(height)
